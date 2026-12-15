@@ -30,6 +30,7 @@ class ProcessAGS:
             "SAMP_REF",
             "SAMP_TYPE",
             "SAMP_ID",
+            "SPEC_REF",
             "CONS_INCN",
             "CONS_INCF",
             "CONS_INCE",
@@ -39,7 +40,7 @@ class ProcessAGS:
             "CONS_INCF": "signed",
             "CONS_INCE": "float",
         }
-        sort_values = ["LOCA_ID", "SAMP_TOP", "SAMP_REF", "CONS_INCN"]
+        sort_values = ["LOCA_ID", "SAMP_TOP", "SAMP_REF", "SPEC_REF", "CONS_INCN"]
         export_columns = ["SAMP_NAME", "SAMP_ID", "CONS_INCN", "CONS_INCF", "CONS_INCE"]
 
         if "CONS" in self._ags_table_headings and all(
@@ -66,6 +67,8 @@ class ProcessAGS:
                 + df_cons["SAMP_TYPE"]
                 + "_"
                 + df_cons["SAMP_REF"]
+                + "_"
+                + df_cons["SPEC_REF"]
             )
             df_cons = df_cons.filter(export_columns)
             return df_cons

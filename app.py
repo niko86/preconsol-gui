@@ -4,7 +4,7 @@ import matplotlib as mpl
 
 mpl.use("QtAgg")
 
-from app_modules import Casagrande_PreConsolidation, ProcessAGS
+from preconsol_gui import Casagrande_PreConsolidation, ProcessAGS
 from matplotlib.backends.backend_qtagg import NavigationToolbar2QT as NavigationToolbar
 from PySide6.QtCore import QAbstractTableModel, Qt, Signal
 from PySide6.QtWidgets import (

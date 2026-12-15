@@ -1,22 +1,23 @@
-[tool.poetry]
+[project]
 name = "preconsol-gui"
 version = "0.1.0"
 description = "A simple GUI application to estimate preconsolidation pressure using the casagrande method from AGS4 data format files."
-authors = ["niko86 <287100+niko86@users.noreply.github.com>"]
+authors = [{ name = "niko86", email = "287100+niko86@users.noreply.github.com" }]
+requires-python = ">=3.11,<3.12"
 readme = "README.md"
-packages = [{include = "preconsol_gui"}]
+dependencies = [
+    "numpy>=1.24.1,<2",
+    "pandas>=1.5.2,<2",
+    "matplotlib>=3.6.2,<4",
+    "scipy>=1.9.3,<2",
+    "kneed>=0.8.1,<0.9",
+    "pyside6>=6.4.1,<7",
+    "python-ags4>=0.4.1,<0.5",
+]
 
-[tool.poetry.dependencies]
-python = ">=3.11,<3.12"
-numpy = "^1.24.1"
-pandas = "^1.5.2"
-matplotlib = "^3.6.2"
-scipy = "^1.9.3"
-kneed = "^0.8.1"
-pyside6 = "^6.4.1"
-python-ags4 = "^0.4.1"
-
+[tool.uv.build-backend]
+module-name = "preconsol_gui"
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.9.10,<0.10.0"]
+build-backend = "uv_build"
